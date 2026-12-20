@@ -151,10 +151,12 @@ h1, h2, h3 { text-wrap: balance; }
 .st-form :where(input, textarea):hover { border-color: var(--text); }
 .st-form :where(input, textarea):focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 
-/* Tool form (home calculator): the field grid, error line and action row are separate blocks, so keep a visible gap between them. */
+/* Tool form (home calculator): the field grid, error line and the folded 更多扣除 setting are separate blocks, so keep a visible gap between them. */
 .ss-tool-form { display: flex; flex-direction: column; gap: var(--ss-related); min-inline-size: 0; }
 .ss-tool-form > * { margin-block: 0; }
 .ss-tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); }
+/* The tool's one quiet action sits centred under the main control. */
+.ss-tool-part > .ss-link-button { align-self: center; }
 /* The tool's one quiet action ("恢复示例"): a link in looks and size, still a 40px pressable target. */
 .ss-link-button {
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; margin: 0;

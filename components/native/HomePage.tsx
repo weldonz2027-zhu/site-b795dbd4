@@ -184,7 +184,8 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
           state={state}
           error={state === "error" ? "invalid_input" : undefined}
           input={
-            <form className="ss-tool-form" onSubmit={(e) => { e.preventDefault(); run(); }} noValidate>
+            <>
+            <form id="salary-tax-form" className="ss-tool-form" onSubmit={(e) => { e.preventDefault(); run(); }} noValidate>
               <Fields columns={2}>
                 {field("monthly-salary", ui.salaryLabel, <input id="monthly-salary" name="monthly-salary" data-tool-input="monthly-salary" type="text" inputMode="decimal" value={raw["monthly-salary"]} onChange={set("monthly-salary")} placeholder="12000" autoComplete="off" aria-invalid={state === "error"} />)}
                 {field("monthly-insurance", ui.insuranceLabel, <input id="monthly-insurance" name="monthly-insurance" data-tool-input="monthly-insurance" type="text" inputMode="decimal" value={raw["monthly-insurance"]} onChange={set("monthly-insurance")} placeholder="2000" autoComplete="off" />)}
@@ -194,16 +195,20 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
                     {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={String(i + 1)}>{formatMessage(ui.monthUnit, { n: i + 1 })}</option>)}
                   </select>
                 </Field>
-                <Field label={ui.otherLabel} htmlFor="other-deduction" value={<span className="ss-field-unit">{ui.salaryUnit}</span>}>
-                  <input id="other-deduction" name="other-deduction" data-tool-input="other-deduction" type="text" inputMode="decimal" value={raw["other-deduction"]} onChange={set("other-deduction")} placeholder="0" autoComplete="off" />
-                </Field>
               </Fields>
+              <details className="ss-tool-more" open={raw["other-deduction"] !== "" && raw["other-deduction"] !== "0"}>
+                <summary>{ui.optionsLabel}</summary>
+                <Fields>
+                  <Field label={ui.otherLabel} htmlFor="other-deduction" value={<span className="ss-field-unit">{ui.salaryUnit}</span>}>
+                    <input id="other-deduction" name="other-deduction" data-tool-input="other-deduction" type="text" inputMode="decimal" value={raw["other-deduction"]} onChange={set("other-deduction")} placeholder="0" autoComplete="off" />
+                  </Field>
+                </Fields>
+              </details>
               {state === "error" ? <p className="ss-field-error" role="alert">{ui.toolError}</p> : null}
-              <div className="ss-tool-actions">
-                <PrimaryAction data-jtbd-action="salary-tax" type="submit">{ui.toolStart}</PrimaryAction>
-                <button type="button" className="ss-link-button" onClick={reset}>{ui.resetInputs}</button>
-              </div>
             </form>
+            <PrimaryAction data-jtbd-action="salary-tax" type="submit" form="salary-tax-form">{ui.toolStart}</PrimaryAction>
+            <button type="button" className="ss-link-button" onClick={reset}>{ui.resetInputs}</button>
+            </>
           }
           result={result && state === "result" ? <div ref={resultRef}><Result result={result} input={inputs} ui={ui} language={language} onExport={exportCsv} onCopy={copy} copyState={copyState} /></div> : <p className="ss-result-empty">{ui.emptyHint}</p>}
         />
