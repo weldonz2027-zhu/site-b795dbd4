@@ -196,25 +196,28 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
                   </select>
                 </Field>
               </Fields>
-              <details className="ss-tool-more" open={raw["other-deduction"] !== "" && raw["other-deduction"] !== "0"}>
-                <summary>{ui.optionsLabel}</summary>
-                <Fields>
-                  <Field label={ui.otherLabel} htmlFor="other-deduction" value={<span className="ss-field-unit">{ui.perMonth}</span>}>
-                    <input id="other-deduction" name="other-deduction" data-tool-input="other-deduction" type="text" inputMode="decimal" value={raw["other-deduction"]} onChange={set("other-deduction")} placeholder="0" autoComplete="off" />
-                  </Field>
-                </Fields>
-              </details>
               {state === "error" ? <p className="ss-field-error" role="alert">{ui.toolError}</p> : null}
             </form>
             <PrimaryAction data-jtbd-action="salary-tax" type="submit" form="salary-tax-form">{ui.toolStart}</PrimaryAction>
-            <button type="button" className="ss-link-button" onClick={reset}>{ui.resetInputs}</button>
             </>
           }
+          options={
+            <Fields>
+              <Field label={ui.otherLabel} htmlFor="other-deduction" value={<span className="ss-field-unit">{ui.perMonth}</span>}>
+                <input id="other-deduction" name="other-deduction" data-tool-input="other-deduction" type="text" inputMode="decimal" value={raw["other-deduction"]} onChange={set("other-deduction")} placeholder="0" autoComplete="off" />
+              </Field>
+            </Fields>
+          }
+          optionsLabel={ui.optionsLabel}
           result={result && state === "result" ? <div ref={resultRef}><Result result={result} input={inputs} ui={ui} language={language} onExport={exportCsv} onCopy={copy} copyState={copyState} /></div> : <p className="ss-result-empty">{ui.emptyHint}</p>}
         />
         </div>
       </HeroTool>
-      <p className="ss-export-note" aria-live="polite">{exported ? ui.exported : copyState === "copied" ? ui.copied : ""}</p>
+      {/* The example is a quiet link under the tool, off the main path. */}
+      <div className="ss-tool-actions ss-tool-under">
+        <p className="ss-export-note" aria-live="polite">{exported ? ui.exported : copyState === "copied" ? ui.copied : ""}</p>
+        <button type="button" className="ss-link-button" onClick={reset}>{ui.resetInputs}</button>
+      </div>
 
       {others.map((s) => (
         <CopySection key={s.id} section={s} aside={s.id === "example-note" ? <figure className="ss-figure">{stepChart(sample, ui)}<figcaption>{formatMessage(ui.jumpNote, { month: 11, rate: "10%" })}</figcaption></figure> : undefined} />
