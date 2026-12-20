@@ -117,7 +117,6 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
   }, []);
 
   const ready = useMemo(() => parse(raw).ok, [raw]);
-  const notReadyLabel = (raw["monthly-salary"] ?? "").trim() === "" ? ui.toolNotReady : ui.toolStart;
 
   const run = () => {
     const p = parse(raw);
@@ -201,7 +200,7 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
               </Fields>
               {state === "error" ? <p className="ss-field-error" role="alert">{ui.toolError}</p> : null}
               <div className="ss-tool-actions">
-                <PrimaryAction data-jtbd-action="salary-tax" type="submit" onClick={(e) => { if (!ready) { e.preventDefault(); } }} aria-disabled={!ready} hint={ui.toolNotReady}>{ready ? ui.toolStart : notReadyLabel}</PrimaryAction>
+                <PrimaryAction data-jtbd-action="salary-tax" type="submit">{ui.toolStart}</PrimaryAction>
                 <button type="button" className="ss-link-button" onClick={reset}>{ui.resetInputs}</button>
               </div>
             </form>
