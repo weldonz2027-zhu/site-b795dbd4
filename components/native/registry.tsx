@@ -11,6 +11,7 @@ import CookiesPage from "./CookiesPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import SpecialDeductionsPage from "./SpecialDeductionsPage";
+import YearEndBonusPage from "./YearEndBonusPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -30,5 +31,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/special-deductions/": SpecialDeductionsPage,
+  "/year-end-bonus/": YearEndBonusPage,
 };
 
