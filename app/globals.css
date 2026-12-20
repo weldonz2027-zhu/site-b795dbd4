@@ -150,3 +150,8 @@ h1, h2, h3 { text-wrap: balance; }
 .st-form textarea { min-height: 140px; }
 .st-form :where(input, textarea):hover { border-color: var(--text); }
 .st-form :where(input, textarea):focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+/* Tool form (home calculator): the field grid, error line and action row are separate blocks, so keep a visible gap between them. */
+.ss-tool-form { display: flex; flex-direction: column; gap: var(--ss-related); min-inline-size: 0; }
+.ss-tool-form > * { margin-block: 0; }
+.ss-tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); }

@@ -178,7 +178,7 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
     <SiteChrome config={config} path="/" language={language}>
       <HeroTool title={content.h1} id="top" intro={<span className="ss-hero-intro-text">{inline(content.heroText)}</span>}>
         {/* The capability surface: QA's probes and runtime look for this attribute. */}
-        <div data-capability="salary-tax" data-tool-output={state === "result" && result ? "ready" : undefined}>
+        <div data-capability="salary-tax" data-operation="tool-spec" data-state={state === "result" && result ? "success" : state === "error" ? "error" : "idle"}>
         <ToolFrame
           id="salary-tax"
           label={ui.toolLabel}
@@ -187,16 +187,16 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
           input={
             <form className="ss-tool-form" onSubmit={(e) => { e.preventDefault(); run(); }} noValidate>
               <Fields>
-                {field("monthly-salary", ui.salaryLabel, <input id="monthly-salary" name="monthly-salary" data-tool-input="" type="text" inputMode="decimal" value={raw["monthly-salary"]} onChange={set("monthly-salary")} placeholder="12000" autoComplete="off" aria-invalid={state === "error"} />)}
-                {field("monthly-insurance", ui.insuranceLabel, <input id="monthly-insurance" name="monthly-insurance" data-tool-input="" type="text" inputMode="decimal" value={raw["monthly-insurance"]} onChange={set("monthly-insurance")} placeholder="2000" autoComplete="off" />)}
-                {field("monthly-deduction", ui.deductionLabel, <input id="monthly-deduction" name="monthly-deduction" data-tool-input="" type="text" inputMode="decimal" value={raw["monthly-deduction"]} onChange={set("monthly-deduction")} placeholder="1500" autoComplete="off" />)}
+                {field("monthly-salary", ui.salaryLabel, <input id="monthly-salary" name="monthly-salary" data-tool-input="monthly-salary" type="text" inputMode="decimal" value={raw["monthly-salary"]} onChange={set("monthly-salary")} placeholder="12000" autoComplete="off" aria-invalid={state === "error"} />)}
+                {field("monthly-insurance", ui.insuranceLabel, <input id="monthly-insurance" name="monthly-insurance" data-tool-input="monthly-insurance" type="text" inputMode="decimal" value={raw["monthly-insurance"]} onChange={set("monthly-insurance")} placeholder="2000" autoComplete="off" />)}
+                {field("monthly-deduction", ui.deductionLabel, <input id="monthly-deduction" name="monthly-deduction" data-tool-input="monthly-deduction" type="text" inputMode="decimal" value={raw["monthly-deduction"]} onChange={set("monthly-deduction")} placeholder="1500" autoComplete="off" />)}
                 <Field label={ui.monthLabel} htmlFor="month-index">
-                  <select id="month-index" name="month-index" data-tool-input="" value={raw["month-index"]} onChange={set("month-index")}>
+                  <select id="month-index" name="month-index" data-tool-input="month-index" value={raw["month-index"]} onChange={set("month-index")}>
                     {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={String(i + 1)}>{formatMessage(ui.monthUnit, { n: i + 1 })}</option>)}
                   </select>
                 </Field>
                 <Field label={ui.otherLabel} htmlFor="other-deduction" value={<span className="ss-field-unit">{ui.salaryUnit}</span>}>
-                  <input id="other-deduction" name="other-deduction" data-tool-input="" type="text" inputMode="decimal" value={raw["other-deduction"]} onChange={set("other-deduction")} placeholder="0" autoComplete="off" />
+                  <input id="other-deduction" name="other-deduction" data-tool-input="other-deduction" type="text" inputMode="decimal" value={raw["other-deduction"]} onChange={set("other-deduction")} placeholder="0" autoComplete="off" />
                 </Field>
               </Fields>
               {state === "error" ? <p className="ss-field-error" role="alert">{ui.toolError}</p> : null}
@@ -206,7 +206,7 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
               </div>
             </form>
           }
-          result={result && state === "result" ? <div ref={resultRef}><Result result={result} input={inputs} ui={ui} language={language} onExport={exportCsv} onCopy={copy} copyState={copyState} /></div> : <p className="ss-result-empty" data-state="empty">{ui.emptyHint}</p>}
+          result={result && state === "result" ? <div ref={resultRef}><Result result={result} input={inputs} ui={ui} language={language} onExport={exportCsv} onCopy={copy} copyState={copyState} /></div> : <p className="ss-result-empty">{ui.emptyHint}</p>}
         />
         </div>
       </HeroTool>
