@@ -212,7 +212,7 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
       <p className="ss-export-note" aria-live="polite">{exported ? ui.exported : copyState === "copied" ? ui.copied : ""}</p>
 
       {others.map((s) => (
-        <CopySection key={s.id} section={s} aside={s.id === "example-note" ? <figure className="ss-figure">{stepChart(sample, ui)}<figcaption>{formatMessage(ui.jumpNote, { month: 11, rate: "10%" })}</figcaption></figure> : undefined} />
+        <CopySection key={s.id} section={s} aside={s.id === "example" ? <figure className="ss-figure">{stepChart(sample, ui)}<figcaption>{formatMessage(ui.jumpNote, { month: 11, rate: "10%" })}</figcaption></figure> : undefined} />
       ))}
       {content.faq?.length ? <Section id="faq" title="常见问题"><Faq items={content.faq} /></Section> : null}
       {closing ? <BackToTool id="closing" title={closing.title} line={closing.body} label="回到计算器" /> : null}
