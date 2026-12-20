@@ -170,7 +170,7 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
   const sample = computeTax({ salary: 12000, insurance: 2000, deduction: 1500, other: 0, month: 12 });
 
   const field = (id: string, label: string, control: ReactNode) => (
-    <Field label={label} htmlFor={id} value={<span className="ss-field-unit">{ui.salaryUnit}</span>}>{control}</Field>
+    <Field label={label} htmlFor={id} value={<span className="ss-field-unit">{ui.perMonth}</span>}>{control}</Field>
   );
 
   return (
@@ -199,7 +199,7 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
               <details className="ss-tool-more" open={raw["other-deduction"] !== "" && raw["other-deduction"] !== "0"}>
                 <summary>{ui.optionsLabel}</summary>
                 <Fields>
-                  <Field label={ui.otherLabel} htmlFor="other-deduction" value={<span className="ss-field-unit">{ui.salaryUnit}</span>}>
+                  <Field label={ui.otherLabel} htmlFor="other-deduction" value={<span className="ss-field-unit">{ui.perMonth}</span>}>
                     <input id="other-deduction" name="other-deduction" data-tool-input="other-deduction" type="text" inputMode="decimal" value={raw["other-deduction"]} onChange={set("other-deduction")} placeholder="0" autoComplete="off" />
                   </Field>
                 </Fields>

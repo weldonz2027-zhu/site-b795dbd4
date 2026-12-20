@@ -4,11 +4,12 @@
 
 const primary = {
   salaryLabel: "税前月薪",
-  insuranceLabel: "每月个人五险一金",
-  deductionLabel: "每月专项附加扣除",
+  insuranceLabel: "个人五险一金",
+  deductionLabel: "专项附加扣除",
   monthLabel: "现在是第几个月",
-  otherLabel: "每月其他扣除",
+  otherLabel: "其他扣除",
   salaryUnit: "元",
+  perMonth: "元/月",
   monthUnit: "{n} 月",
   monthShort: "{n} 月",
   toolLabel: "工资个税计算器",
