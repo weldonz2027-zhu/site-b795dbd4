@@ -181,12 +181,31 @@
       "copyContractRef": "copy:7692605b9fdbf0b4dfc8fde238b330a442d44d72a83790989b5d1ecc65345b4f",
       "verdict": "not_applicable",
       "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/special-deductions/",
+      "contentKey": "special-deductions",
+      "role": "guide",
+      "title": "专项附加扣除标准：七项扣除金额与条件一览",
+      "description": "填报前先看清七项个税专项附加扣除每项每月扣多少、够不够条件、怎么分摊，再把月合计填进首页计算器算出本月个税与到手工资。",
+      "index": true,
+      "navLabel": "专项附加扣除标准",
+      "lastModified": "2026-12-20",
+      "canonical": "/special-deductions/"
     }
   ],
   "nav": [
     {
       "label": "个税计算器",
       "href": "/"
+    },
+    {
+      "label": "专项附加扣除标准",
+      "href": "/special-deductions/"
+    },
+    {
+      "label": "关于",
+      "href": "/about/"
     }
   ],
   "navGroups": [],
@@ -1261,6 +1280,10 @@
         {
           "label": "关于本站",
           "href": "/about/"
+        },
+        {
+          "label": "专项附加扣除标准",
+          "href": "/special-deductions/"
         }
       ]
     },
