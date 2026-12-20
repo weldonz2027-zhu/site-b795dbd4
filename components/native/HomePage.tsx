@@ -177,6 +177,8 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
   return (
     <SiteChrome config={config} path="/" language={language}>
       <HeroTool title={content.h1} id="top" intro={<span className="ss-hero-intro-text">{inline(content.heroText)}</span>}>
+        {/* The capability surface: QA's probes and runtime look for this attribute. */}
+        <div data-capability="salary-tax" data-tool-output={state === "result" && result ? "ready" : undefined}>
         <ToolFrame
           id="salary-tax"
           label={ui.toolLabel}
@@ -199,13 +201,14 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
               </Fields>
               {state === "error" ? <p className="ss-field-error" role="alert">{ui.toolError}</p> : null}
               <div className="ss-tool-actions">
-                <PrimaryAction type="submit" onClick={(e) => { if (!ready) { e.preventDefault(); } }} aria-disabled={!ready} hint={ui.toolNotReady}>{ready ? ui.toolStart : notReadyLabel}</PrimaryAction>
+                <PrimaryAction data-jtbd-action="salary-tax" type="submit" onClick={(e) => { if (!ready) { e.preventDefault(); } }} aria-disabled={!ready} hint={ui.toolNotReady}>{ready ? ui.toolStart : notReadyLabel}</PrimaryAction>
                 <button type="button" className="ss-link-button" onClick={reset}>{ui.resetInputs}</button>
               </div>
             </form>
           }
           result={result && state === "result" ? <div ref={resultRef}><Result result={result} input={inputs} ui={ui} language={language} onExport={exportCsv} onCopy={copy} copyState={copyState} /></div> : <p className="ss-result-empty" data-state="empty">{ui.emptyHint}</p>}
         />
+        </div>
       </HeroTool>
       <p className="ss-export-note" aria-live="polite">{exported ? ui.exported : copyState === "copied" ? ui.copied : ""}</p>
 
