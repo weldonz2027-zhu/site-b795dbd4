@@ -1,0 +1,28 @@
+:root{--background:#14243A;--surface:#1E3252;--surface-alt:#263D63;--text:#EDF1F7;--muted:#A9B9D2;--accent:#F5B94B;--on-accent:#14243A;--line:#8FA5C6;--radius:10px;--headingFont:'ZCOOL QingKe HuangYou','Noto Sans SC',sans-serif;--font:'Noto Sans SC','IBM Plex Sans',system-ui,sans-serif}
+html{background:var(--background);color:var(--text);font-family:var(--font);line-height:1.75}
+body{font-size:16px}
+h1,h2,h3,.ss-display,.ss-figure{font-family:var(--headingFont);font-weight:500;letter-spacing:0}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.num,.ss-table td{font-variant-numeric:tabular-nums}
+input,select,textarea{background:var(--background);color:var(--text);border:2px solid var(--line);border-radius:var(--radius);min-height:44px;font:inherit;appearance:none}
+input:hover,select:hover,textarea:hover{border-color:var(--accent)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+input:disabled{opacity:.55}
+button.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius);min-height:48px;font-family:var(--headingFont);font-size:1.0625rem;box-shadow:none}
+button.ss-primary:hover{background:#FFCB66}
+button.ss-primary:active{background:#D99E2E}
+button.ss-primary:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+button.ss-primary[aria-disabled="true"]{background:var(--surface-alt);color:var(--muted)}
+button.ss-primary:disabled{background:var(--surface-alt);color:var(--muted)}
+.ss-tool,.ss-card{background:var(--surface);border:0;border-radius:16px;box-shadow:none}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#FFCB66;text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ss-take-home{font-family:var(--headingFont);color:var(--accent);border-bottom:6px solid var(--accent)}
+.ss-step-bar{background:var(--muted);transition:height 240ms ease-out}
+.ss-step-bar.is-jumped{background:var(--accent)}
+.ss-result[data-state="success"] .ss-result-figure{animation:ss-result-in 240ms ease-out}
+@keyframes ss-result-in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.ss-result-figure,.ss-step-bar{animation:none;transition:none}}
+.ss-field-error{color:#FFD9A8}

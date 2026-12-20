@@ -1,0 +1,16 @@
+{
+  "name": "个人所得税计算器",
+  "short_name": "个人所得税计算器",
+  "description": "打开即算：输入税前月薪、三险一金和专项附加扣除，一屏看本月个税、累计个税与全年到手，附 12 个月逐月明细可导出。免费、无需登录、工资数据不上传。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#14243a",
+  "theme_color": "#14243a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

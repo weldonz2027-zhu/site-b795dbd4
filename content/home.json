@@ -1,0 +1,346 @@
+{
+  "title": "个人所得税计算器：在线算工资个税与到手工资",
+  "description": "免费的个人所得税计算器，无需注册。输入月薪、五险一金和扣除，立即算出本月个税、累计个税和到手工资，附 12 个月逐月明细，可导出。工资数据只留在你的浏览器里。",
+  "h1": "个人所得税计算器",
+  "heroText": "输入月薪、五险一金和每月扣除，马上得到本月个税、本月到手、累计个税和全年到手，下面还有 12 个月逐月明细，可以导出。完全免费，无需注册；工资数据只留在你的浏览器里，不会上传。",
+  "ctas": [
+    {
+      "label": "算出我的到手工资",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "了解本站",
+      "href": "/about/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "个税是怎么算出来的",
+      "body": "工资个税采用累计预扣预缴：每个月把年初到本月的数字加在一起算税，再减去前面已经扣过的部分。这正是[《中华人民共和国个人所得税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html)第十一条规定的按月预扣预缴办法。",
+      "steps": [
+        {
+          "title": "先减掉不交税的部分",
+          "body": "年初到本月的工资收入，减去同期的五险一金、专项附加扣除等扣除，再减去每月 5,000 元的基本减除费用，得到累计应纳税所得额。"
+        },
+        {
+          "title": "在税率表里找档位",
+          "body": "用累计应纳税所得额对照下方按年划分的七级税率表，确定税率和对应的速算扣除数。"
+        },
+        {
+          "title": "算出累计应缴的税",
+          "body": "累计应纳税额 = 累计应纳税所得额 × 税率 − 速算扣除数。速算扣除数是为了只算一次乘法就能得到正确结果而预先算好的常数。"
+        },
+        {
+          "title": "得到本月要扣的税",
+          "body": "本月个税 = 本月算出的累计应纳税额 − 之前各月已扣的税。累计数越过档位分界线的那个月，本月扣税会变多。"
+        }
+      ]
+    },
+    {
+      "id": "rates",
+      "title": "个税税率表",
+      "body": "工资累计预扣使用按年划分的七级超额累进税率，税率从 3% 到 45%，依据是[《中华人民共和国个人所得税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html)第三条及其附表。",
+      "table": {
+        "caption": "综合所得年度税率表与速算扣除数",
+        "columns": [
+          "级数",
+          "全年应纳税所得额",
+          "税率",
+          "速算扣除数"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "不超过 36,000 元",
+              "3%",
+              "0 元"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "rate-bracket-1",
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+          },
+          {
+            "cells": [
+              "2",
+              "36,000 元至 144,000 元",
+              "10%",
+              "2,520 元"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "rate-bracket-2",
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+          },
+          {
+            "cells": [
+              "3",
+              "144,000 元至 300,000 元",
+              "20%",
+              "16,920 元"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "rate-bracket-3",
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+          },
+          {
+            "cells": [
+              "4",
+              "300,000 元至 420,000 元",
+              "25%",
+              "31,920 元"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "rate-bracket-4",
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+          },
+          {
+            "cells": [
+              "5",
+              "420,000 元至 660,000 元",
+              "30%",
+              "52,920 元"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "rate-bracket-5",
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+          },
+          {
+            "cells": [
+              "6",
+              "660,000 元至 960,000 元",
+              "35%",
+              "85,920 元"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "rate-bracket-6",
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+          },
+          {
+            "cells": [
+              "7",
+              "超过 960,000 元",
+              "45%",
+              "181,920 元"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "rate-bracket-7",
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "example",
+      "title": "算例：月薪 12,000 元一年扣多少税",
+      "body": "假设每月工资 12,000 元，五险一金 2,000 元，专项附加扣除合计 1,500 元，全年工资不变。每月应纳税所得额是 3,500 元，全年 42,000 元，全年个税 1,680 元，全年到手 118,320 元。",
+      "table": {
+        "caption": "同一份工资在四个关键月份的扣税变化",
+        "columns": [
+          "月份",
+          "累计应纳税所得额",
+          "当月个税",
+          "累计个税"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1 月",
+              "3,500 元",
+              "105 元",
+              "105 元"
+            ],
+            "status": "working",
+            "recordKey": "example-month-1"
+          },
+          {
+            "cells": [
+              "10 月",
+              "35,000 元",
+              "105 元",
+              "1,050 元"
+            ],
+            "status": "working",
+            "recordKey": "example-month-10"
+          },
+          {
+            "cells": [
+              "11 月",
+              "38,500 元",
+              "280 元",
+              "1,330 元"
+            ],
+            "status": "working",
+            "recordKey": "example-month-11"
+          },
+          {
+            "cells": [
+              "12 月",
+              "42,000 元",
+              "350 元",
+              "1,680 元"
+            ],
+            "status": "working",
+            "recordKey": "example-month-12"
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "example-note",
+      "title": "为什么工资没涨，11 月起扣税变多",
+      "body": "前 10 个月累计应纳税所得额一直没超过 36,000 元，全部按 3% 扣。到 11 月累计数越过这条线，多出的部分按 10% 计税，当月补上了差额。这多扣的钱并不是丢了，到年度汇算时按全年收入统一结算。"
+    },
+    {
+      "id": "limits",
+      "title": "免费版的范围",
+      "body": "本版只做一件事：把每月工资个税和到手算清楚。",
+      "items": [
+        {
+          "title": "只算月薪工资",
+          "body": "年终奖、劳务报酬、稿酬和经营所得不在本版范围内。"
+        },
+        {
+          "title": "五险一金按你填的金额扣",
+          "body": "各地缴费比例不同，本站不按城市代算社保和公积金，请照工资条上的金额填写。"
+        },
+        {
+          "title": "只适用于居民个人",
+          "body": "按月取得工资薪金的中国居民个人适用本算法，非居民个人和外币收入不在范围内。"
+        },
+        {
+          "title": "结果供核对工资条使用",
+          "body": "本站按公开税法规则计算，不代替公司工资条和税务机关的认定，也不提供任何节税建议。"
+        },
+        {
+          "title": "数据与运营方",
+          "body": "工资数据只在本机处理，详见[隐私说明](/privacy/)。本站由独立个人运营，见[关于本站](/about/)。"
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "现在就算这个月扣多少",
+      "body": "把你的月薪填进上方的计算器，本月个税和到手工资立刻出现在一屏里。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "每月已经扣税了，为什么还要做年度汇算？",
+      "answer": "工资个税按年计算、按月预扣。次年 3 月 1 日至 6 月 30 日办理年度汇算，把全年各项综合所得和扣除合并结算。年中换过工作、扣除信息年中才填报或收入不均匀时，预扣总额与全年应缴可能不一致，多扣的可以申请退税，少扣的需要补缴。依据见[《中华人民共和国个人所得税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html)第十一条。"
+    },
+    {
+      "question": "专项附加扣除包括哪些项目？",
+      "answer": "包括子女教育、继续教育、大病医疗、住房贷款利息或者住房租金、赡养老人，以及 3 岁以下婴幼儿照护。这些由你本人在申报中填报，单位在每月预扣时据以扣除；漏填的项目可以在年度汇算时补上，补上后可能产生退税。"
+    },
+    {
+      "question": "年中换了工作，新单位会接着之前的累计数算吗？",
+      "answer": "不会。新单位从入职当月重新开始累计收入和已扣税额，所以刚入职的几个月扣税可能偏少。两段的税额在年度汇算时合并计算，很多人因此需要补税。用本计算器可以分别按两段工资估算后再相加。"
+    },
+    {
+      "question": "计算结果和公司工资条对不上怎么办？",
+      "answer": "先核对三处：五险一金的月缴费金额、单位实际代扣的专项附加扣除，以及工资条上的税前收入是否含奖金或补贴。如果数字都一致而结果仍不同，请通过[联系我们](/contact/)页面写下你的月薪、五险一金、扣除金额、计算器给出的结果和工资条上的税额。"
+    },
+    {
+      "question": "年终奖可以在这个计算器里一起算吗？",
+      "answer": "不可以。年终奖可以单独计税，也可以并入当年综合所得，两种算法的结果差别较大，需要分开比较。本版只计算按月发放的工资薪金，请把年终奖从月薪中剔除后再填写。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "个人所得税计算器",
+        "inLanguage": "zh-CN",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "个人所得税计算器",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://site.example/#app",
+        "name": "个人所得税计算器",
+        "url": "https://site.example/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "zh-CN",
+        "description": "免费的在线工资个税计算器，算出本月个税、累计个税、本月到手和全年到手，附 12 个月逐月明细。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CNY"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "inLanguage": "zh-CN",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "每月已经扣税了，为什么还要做年度汇算？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "工资个税按年计算、按月预扣。次年 3 月 1 日至 6 月 30 日办理年度汇算，把全年综合所得和扣除合并结算。多扣的可以申请退税，少扣的需要补缴。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "专项附加扣除包括哪些项目？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "包括子女教育、继续教育、大病医疗、住房贷款利息或者住房租金、赡养老人，以及 3 岁以下婴幼儿照护。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "年中换了工作，新单位会接着之前的累计数算吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。新单位从入职当月重新开始累计，两段税额在年度汇算时合并计算，很多人因此需要补税。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "计算结果和公司工资条对不上怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "先核对五险一金、专项附加扣除和税前收入。仍不一致时，请通过联系页面写下各项输入、计算器结果和工资条税额。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "年终奖可以在这个计算器里一起算吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不可以。本版只计算按月发放的工资薪金，年终奖需单独处理。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
