@@ -83,7 +83,7 @@ function Result({ result, input, ui, language, onExport, onCopy, copyState }: { 
         <button type="button" className="ss-link-button" onClick={onCopy}>{copyState === "copied" ? ui.copied : copyState === "failed" ? ui.copyFailed : ui.copyLink}</button>
       </div>
       <h3 className="ss-detail-title">{ui.detailTitle}</h3>
-      <div className="ss-scroll">
+      <div className="ss-scroll ss-detail-frame">
         <table className="ss-table ss-detail">
           <thead><tr><th scope="col">{ui.colMonth}</th><th scope="col">{ui.colCumTaxable}</th><th scope="col">{ui.colMonthTax}</th><th scope="col">{ui.colCumTax}</th><th scope="col">{ui.colTakeHome}</th></tr></thead>
           <tbody>{full.rows.map((r) => (
@@ -185,7 +185,7 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
           error={state === "error" ? "invalid_input" : undefined}
           input={
             <form className="ss-tool-form" onSubmit={(e) => { e.preventDefault(); run(); }} noValidate>
-              <Fields>
+              <Fields columns={2}>
                 {field("monthly-salary", ui.salaryLabel, <input id="monthly-salary" name="monthly-salary" data-tool-input="monthly-salary" type="text" inputMode="decimal" value={raw["monthly-salary"]} onChange={set("monthly-salary")} placeholder="12000" autoComplete="off" aria-invalid={state === "error"} />)}
                 {field("monthly-insurance", ui.insuranceLabel, <input id="monthly-insurance" name="monthly-insurance" data-tool-input="monthly-insurance" type="text" inputMode="decimal" value={raw["monthly-insurance"]} onChange={set("monthly-insurance")} placeholder="2000" autoComplete="off" />)}
                 {field("monthly-deduction", ui.deductionLabel, <input id="monthly-deduction" name="monthly-deduction" data-tool-input="monthly-deduction" type="text" inputMode="decimal" value={raw["monthly-deduction"]} onChange={set("monthly-deduction")} placeholder="1500" autoComplete="off" />)}

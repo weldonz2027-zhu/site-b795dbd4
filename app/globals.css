@@ -155,3 +155,28 @@ h1, h2, h3 { text-wrap: balance; }
 .ss-tool-form { display: flex; flex-direction: column; gap: var(--ss-related); min-inline-size: 0; }
 .ss-tool-form > * { margin-block: 0; }
 .ss-tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); }
+/* The tool's one quiet action ("恢复示例"): a link in looks and size, still a 40px pressable target. */
+.ss-link-button {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; margin: 0;
+  background: none; border: 0; border-radius: var(--radius-control);
+  color: var(--accent-ink); font: inherit; font-weight: 500;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer;
+}
+.ss-link-button:hover { color: var(--accent); }
+.ss-link-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* The 12-month table keeps every row reachable inside its own frame, so the whole loop stays on one 1440x900 screen. */
+.ss-detail-frame { max-block-size: 9.5rem; overflow: auto; }
+/* Result layout (one rule per part, shared): the figures in a row of three, the 12 months as one bar chart. */
+.ss-result { display: flex; flex-direction: column; gap: var(--space-xs); min-inline-size: 0; }
+.ss-result > * { margin-block: 0; }
+.ss-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-s) var(--space-m); }
+.ss-figures > div { display: flex; flex-direction: column; gap: var(--space-3xs); min-inline-size: 0; }
+.ss-figures dt { color: var(--muted); font-size: 0.875rem; }
+.ss-figures dd { margin: 0; font-family: var(--headingFont); font-weight: 500; font-size: 1.125rem; overflow-wrap: anywhere; }
+.ss-steps-12 { display: flex; align-items: flex-end; gap: 4px; block-size: 88px; padding-block-end: 20px; }
+.ss-step { position: relative; flex: 1 1 0; min-inline-size: 0; block-size: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.ss-step-bar { inline-size: 100%; max-inline-size: 28px; border-radius: 3px 3px 0 0; }
+.ss-step-bar[data-bracket]:not([data-bracket="0"]) { background: var(--accent); }
+.ss-step-num { position: absolute; inset-inline: 0; bottom: -20px; text-align: center; font-size: 0.75rem; line-height: 20px; color: var(--muted); }
+.ss-result-actions { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+.ss-detail-title { font-size: 1rem; }
