@@ -14,7 +14,7 @@ export default function PrivacyPage({ content, config, route }: NativeRouteProps
       <section className="ss-pagehead ss-lines ss-band">
         <div className="ss-container"><h1>{content.h1}</h1><Prose>{content.heroText}</Prose></div>
       </section>
-      <PageBody content={body} />
+      <PageBody content={body} mapAside={(id) => id === "last-updated" ? <p className="ss-updated"><time dateTime="2026-12-20">2026 年 12 月 20 日</time></p> : undefined} />
       <BackToTool id="closing" title="算完个税，接着看别的" label="回到计算器" />
     </SiteChrome>
   );

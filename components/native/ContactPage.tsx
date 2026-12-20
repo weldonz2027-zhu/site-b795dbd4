@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Section } from "../Layout";
 import { SiteChrome } from "../site/SiteChrome";
-import { BackToTool, Prose } from "../site/ContentParts";
+import { BackToTool, CopySection, Prose } from "../site/ContentParts";
 import type { NativeRouteProps } from "./registry";
 
 const WORDS = {
@@ -19,7 +19,6 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
   const [busy, setBusy] = useState(false);
   const s = content.sections || [];
   const first = s[0];
-  const rest = s.slice(1);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -54,7 +53,7 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
           <p className="ss-field-status" data-shipsite-status role="status" aria-live="polite">{status}</p>
         </form>
       </Section>
-      {rest.map((x) => <Section key={x.id} id={x.id} title={x.title}><Prose>{x.body}</Prose></Section>)}
+      {(content.sections || []).map((x) => <CopySection key={x.id} section={x} />)}
       {content.faq?.length ? <Section id="faq" title="常见问题"><div className="ss-faq">{content.faq.map((f, i) => <details key={i} className="ss-faq-item"><summary>{f.question}</summary><div className="ss-faq-answer"><p>{f.answer}</p></div></details>)}</div></Section> : null}
       <BackToTool id="closing" title="留言之外，先把工资算了" label="回到计算器" />
     </SiteChrome>

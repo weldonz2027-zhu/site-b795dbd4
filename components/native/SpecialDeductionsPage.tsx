@@ -21,7 +21,7 @@ export default function SpecialDeductionsPage({ content, config, route }: Native
       {rest.map((x) => <PageBody key={x.id} content={{ ...content, sections: [x], faq: [] }} />)}
       {closing ? <BackToTool id={closing.id} title={closing.title} line={closing.body} label={content.ctas?.[0]?.label ?? "去计算器填我的扣除金额"} /> : null}
       <Section id="related" title="相关页面">
-        <Prose>{`计算器读入哪些数字、不做什么，见[关于本站](/about/#not-included)；年终奖是单独计税还是并入综合所得更省，见[年终奖个税计算器](/year-end-bonus/)；本站怎样处理你填的数字，见[隐私说明](/privacy/)。`}</Prose>
+        <Prose>{`计算器读入哪些数字、不做什么，见[关于本站](/about/#not-included)；把专项附加扣除填进计算的方法见页面下方的步骤；本站怎样处理你填的数字，见[隐私说明](/privacy/)。`}</Prose>
       </Section>
     </SiteChrome>
   );
