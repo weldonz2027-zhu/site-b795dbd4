@@ -4,8 +4,9 @@ import { useMemo, useState } from "react";
 
 import { SiteChrome } from "../site/SiteChrome";
 import { PageBody, Prose } from "../site/ContentParts";
-import { Fields, Field, Section, ToolFrame, PrimaryAction } from "../Layout";
+import { HeroTool, Fields, Field, Section, ToolFrame, PrimaryAction, inline } from "../Layout";
 import { BRACKETS, cumulativeTax, type TaxInputs } from "../../lib/salary-tax";
+import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 // 年终奖个税计算器: separate taxation beside combined, with the critical point.
@@ -52,6 +53,7 @@ function compare(bonus: number, salary: number, insurance: number, deduction: nu
 
 export default function YearEndBonusPage({ content, config, route }: NativeRouteProps) {
   const language = (route as { language?: string } | undefined)?.language || "zh-CN";
+  const ui = uiStringsFor(language);
   const [raw, setRaw] = useState<Record<string, string>>(SAMPLE);
   const sample = () => { const n = (k: keyof typeof SAMPLE) => Number(SAMPLE[k]); return { bonus: n("bonus"), salary: n("salary"), insurance: n("insurance"), deduction: n("deduction") }; };
   const [state, setState] = useState<"idle" | "result" | "error">("result");
@@ -90,23 +92,17 @@ export default function YearEndBonusPage({ content, config, route }: NativeRoute
 
   return (
     <SiteChrome config={config} path="/year-end-bonus/" language={language}>
-      <section className="ss-pagehead ss-lines ss-band">
-        <div className="ss-container">
-          <h1>{content.h1}</h1>
-          <Prose>{content.heroText}</Prose>
-          <a className="ss-primary ss-button-link" href="#bonus-calculator">开始对比</a>
-        </div>
-      </section>
-
       {toolSection ? (
-        <section id={toolSection.id} className="ss-section ss-lines" data-section-id={toolSection.id}>
-          <div className="ss-container">
-            <h2>{toolSection.title}</h2>
-            <Prose>{toolSection.body}</Prose>
+        <HeroTool
+          title={content.h1}
+          id="top"
+          lead={toolSection.body}
+          intro={<span className="ss-hero-intro-text">{inline(content.heroText)}</span>}
+        >
             <div data-capability="year-end-bonus" data-operation="tool-spec" data-state={r ? "success" : state === "error" ? "error" : "idle"}>
               <ToolFrame
-                id="year-end-bonus"
-                label="年终奖个税计算器"
+                id={toolSection.id}
+                label={toolSection.title}
                 state={state}
                 error={state === "error" ? "invalid_input" : undefined}
                 input={
@@ -116,18 +112,17 @@ export default function YearEndBonusPage({ content, config, route }: NativeRoute
                         {field("bonus", "年终奖金额")}
                         {field("salary", "当月工资（税前）")}
                       </Fields>
-                      <details className="ss-tool-more">
-                        <summary>更多扣除</summary>
-                        <Fields columns={2}>
-                          {field("insurance", "每月五险一金")}
-                          {field("deduction", "每月专项附加扣除")}
-                        </Fields>
-                      </details>
                       {state === "error" ? <p className="ss-field-error" role="alert">请填写 0 或正数金额，不要留空。</p> : null}
                     </form>
                     <PrimaryAction data-jtbd-action="year-end-bonus" type="submit" form="year-end-bonus-form">计算两种方法</PrimaryAction>
-                    <button type="button" className="ss-link-button" onClick={reset}>恢复示例</button>
                   </>
+                }
+                optionsLabel={ui.optionsLabel}
+                options={
+                  <Fields columns={2}>
+                    {field("insurance", "每月五险一金")}
+                    {field("deduction", "每月专项附加扣除")}
+                  </Fields>
                 }
                 result={r ? (
                   <div className="ss-result" data-state="success" data-tool-output="">
@@ -162,9 +157,11 @@ export default function YearEndBonusPage({ content, config, route }: NativeRoute
                   </div>
                 ) : <p className="ss-result-empty">填入年终奖和当月工资，两种方法的结果并排出现在这里。</p>}
               />
+              <div className="ss-tool-actions ss-tool-under">
+                <button type="button" className="ss-link-button" onClick={reset}>{ui.resetInputs}</button>
+              </div>
             </div>
-          </div>
-        </section>
+        </HeroTool>
       ) : null}
 
       {rest.map((x) => <PageBody key={x.id} content={{ ...content, sections: [x], faq: [] }} />)}
