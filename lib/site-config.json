@@ -192,6 +192,17 @@
       "navLabel": "专项附加扣除标准",
       "lastModified": "2026-12-20",
       "canonical": "/special-deductions/"
+    },
+    {
+      "path": "/year-end-bonus/",
+      "contentKey": "year-end-bonus",
+      "role": "tool_variant",
+      "title": "年终奖个税计算器：单独计税还是并入综合所得一屏对比",
+      "description": "输入年终奖和当月工资，同时算出单独计税与并入综合所得两种方法的税额和到手金额，并标出临界点上多发 1 元会多扣多少税。",
+      "index": true,
+      "navLabel": "年终奖个税",
+      "lastModified": "2026-12-20",
+      "canonical": "/year-end-bonus/"
     }
   ],
   "nav": [
@@ -202,6 +213,10 @@
     {
       "label": "专项附加扣除标准",
       "href": "/special-deductions/"
+    },
+    {
+      "label": "年终奖个税",
+      "href": "/year-end-bonus/"
     },
     {
       "label": "关于",
@@ -1284,6 +1299,10 @@
         {
           "label": "专项附加扣除标准",
           "href": "/special-deductions/"
+        },
+        {
+          "label": "年终奖个税计算器",
+          "href": "/year-end-bonus/"
         }
       ]
     },
