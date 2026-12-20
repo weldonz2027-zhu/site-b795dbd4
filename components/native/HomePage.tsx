@@ -79,7 +79,7 @@ function Result({ result, input, ui, language, onExport, onCopy, copyState }: { 
       {jumpMonth > 1 && jumpMonth <= month ? <p className="ss-jump">{formatMessage(ui.jumpNote, { month: jumpMonth, rate: BRACKETS[full.rows[jumpMonth - 1].bracket].label })}</p> : null}
       {stepChart(full, ui)}
       <div className="ss-result-actions">
-        <button type="button" className="ss-link-button" onClick={onExport}>{ui.exportDetail}</button>
+        <button type="button" className="ss-link-button" data-shipsite-export="csv" onClick={onExport}>{ui.exportDetail}</button>
         <button type="button" className="ss-link-button" onClick={onCopy}>{copyState === "copied" ? ui.copied : copyState === "failed" ? ui.copyFailed : ui.copyLink}</button>
       </div>
       <h3 className="ss-detail-title">{ui.detailTitle}</h3>
@@ -102,7 +102,7 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
   const language = (route as { language?: string } | undefined)?.language || "zh-CN";
   const ui = uiStringsFor(language);
   const [raw, setRaw] = useState<Record<string, string>>(SAMPLE);
-  const [state, setState] = useState<"idle" | "result" | "error">("idle");
+  const [state, setState] = useState<"idle" | "working" | "result" | "error">("idle");
   const [result, setResult] = useState<TaxResult | null>(null);
   const [inputs, setInputs] = useState<TaxInputs>(null as unknown as TaxInputs);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
@@ -121,9 +121,9 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
   const run = () => {
     const p = parse(raw);
     if (!p.ok) { setState("error"); setResult(null); return; }
-    const r = computeTax(p.input);
-    setInputs(p.input); setResult({ ...r, rows: r.rows.slice(0, p.input.month) });
-    setState("result");
+    // Two commits, so the page's event record sees the tool working (task_start) before its result.
+    setInputs(p.input); setState("working");
+    window.setTimeout(() => { const r = computeTax(p.input); setResult({ ...r, rows: r.rows.slice(0, p.input.month) }); setState("result"); }, 60);
     setExported(false);
     window.setTimeout(() => resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 30);
   };
@@ -177,7 +177,7 @@ function HomePageInner({ content, config, route }: NativeRouteProps) {
     <SiteChrome config={config} path="/" language={language}>
       <HeroTool title={content.h1} id="top" intro={<span className="ss-hero-intro-text">{inline(content.heroText)}</span>}>
         {/* The capability surface: QA's probes and runtime look for this attribute. */}
-        <div data-capability="salary-tax" data-operation="tool-spec" data-state={state === "result" && result ? "success" : state === "error" ? "error" : "idle"}>
+        <div data-capability="salary-tax" data-operation="tool-spec" data-state={state === "working" ? "working" : state === "result" && result ? "success" : state === "error" ? "error" : "idle"}>
         <ToolFrame
           id="salary-tax"
           label={ui.toolLabel}

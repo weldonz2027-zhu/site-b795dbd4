@@ -15,7 +15,7 @@ button.ss-primary:active{background:#D99E2E}
 button.ss-primary:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 button.ss-primary[aria-disabled="true"]{background:var(--surface-alt);color:var(--muted)}
 button.ss-primary:disabled{background:var(--surface-alt);color:var(--muted)}
-.ss-tool,.ss-card{background:var(--surface);border:0;border-radius:16px;box-shadow:none}
+.ss-card{background:var(--surface);border:0;border-radius:16px;box-shadow:none}.ss-tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:#FFCB66;text-decoration-thickness:2px}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
