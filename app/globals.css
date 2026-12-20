@@ -157,8 +157,8 @@ h1, h2, h3 { text-wrap: balance; }
 .ss-tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); }
 /* The calculator's one main control: large and centred, the panel is laid out around it. */
 .ss-hero-tool .ss-tool-part > .ss-action > .ss-primary { min-inline-size: min(100%, 24rem); min-block-size: 3.5rem; font-size: 20px; }
-/* The tool's one quiet action sits centred under the main control. */
-.ss-tool-part > .ss-link-button { align-self: center; }
+/* The tool's one quiet action and its export note sit centred under the tool. */
+.ss-tool-under { justify-content: center; min-block-size: 40px; }
 /* The tool's one quiet action ("恢复示例"): a link in looks and size, still a 40px pressable target. */
 .ss-link-button {
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; margin: 0;
