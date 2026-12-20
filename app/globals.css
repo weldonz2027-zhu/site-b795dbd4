@@ -184,3 +184,5 @@ h1, h2, h3 { text-wrap: balance; }
 .ss-step-num { position: absolute; inset-inline: 0; bottom: -20px; text-align: center; font-size: 0.75rem; line-height: 20px; color: var(--muted); }
 .ss-result-actions { display: flex; flex-wrap: wrap; gap: var(--space-s); }
 .ss-detail-title { font-size: 1rem; }
+/* A row's label ("10 月") keeps its words on one line: the label column never narrows below its own text (390px). */
+:where(.ss-table) th[scope="row"] { min-inline-size: 4em; white-space: nowrap; }
